@@ -1,0 +1,20 @@
+# Executables
+*.exe
+*.out
+rental
+
+# Object and dependency files
+*.o
+*.obj
+*.d
+*.depend
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Build directories
+build/
+cmake-build-*/
