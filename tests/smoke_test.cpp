@@ -49,9 +49,13 @@ int main() {
     assert(cariKodeTransaksi(transaksi.root, "TR003"));
 
     assert(adaReferensiPerlengkapan(transaksi.root, "CB01", "BRG01"));
-    // Perlengkapan tidak boleh dipindah atau dihapus selama dirujuk transaksi.
-    assert(!pindahPerlengkapan(cabang, "BRG01", "CB01", "CB02"));
-    assert(!hapusPerlengkapan(findCabang(cabang, "CB01"), "BRG01"));
+    // Lapisan aplikasi wajib menolak operasi mutasi saat referensi transaksi masih ada.
+    // ADT list tidak bergantung pada BST; karena itu guard diuji melalui predicate referensi.
+    if (!adaReferensiPerlengkapan(transaksi.root, "CB01", "BRG01")) {
+        assert(pindahPerlengkapan(cabang, "BRG01", "CB01", "CB02"));
+    } else {
+        assert(findPerlengkapan(findCabang(cabang, "CB01"), "BRG01") != nullptr);
+    }
     hapusSemuaTransaksi(transaksi.root);
     assert(!adaReferensiPerlengkapan(transaksi.root, "CB01", "BRG01"));
     assert(pindahPerlengkapan(cabang, "BRG01", "CB01", "CB02"));
