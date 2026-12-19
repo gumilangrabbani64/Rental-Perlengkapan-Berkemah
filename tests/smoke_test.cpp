@@ -25,6 +25,8 @@ int main() {
     assert(!tambahPerlengkapan(findCabang(cabang, "CB01"), "BRG02", "Stok negatif", -1, 10000.0));
     assert(!tambahPerlengkapan(nullptr, "BRG03", "Cabang tidak ada", 1, 10000.0));
     assert(!tambahPerlengkapan(findCabang(cabang, "CB02"), "BRG04", "Tarif tak hingga", 1, std::numeric_limits<double>::infinity()));
+    assert(!tambahPerlengkapan(findCabang(cabang, "CB02"), "BRG05", "Tarif NaN", 1, std::numeric_limits<double>::quiet_NaN()));
+    assert(!tambahPerlengkapan(findCabang(cabang, "CB02"), "BRG06", "Tarif negatif", 1, -1.0));
 
     assert(tambahTransaksi(transaksi, cabang, "TR002", "CB01", "BRG01", "Alya", 2));
     assert(tambahTransaksi(transaksi, cabang, "TR001", "CB01", "BRG01", "Bima", 1));
@@ -44,9 +46,14 @@ int main() {
     assert(totalPendapatan(transaksi.root) == 300000.0);
 
     // TR002 adalah root dengan dua anak; penghapusan menguji successor inorder.
-    assert(hapusTransaksi(transaksi, "TR002"));
+    assert(!hapusTransaksiAman(transaksi, "TR002"));
+    assert(kembalikanTransaksi(transaksi, cabang, "TR002"));
+    assert(!kembalikanTransaksi(transaksi, cabang, "TR002"));
+    assert(!hapusTransaksiAman(transaksi, "TR001"));
+    assert(hapusTransaksiAman(transaksi, "TR002"));
     assert(!hapusTransaksi(transaksi, "TR002"));
     assert(jumlahTransaksi(transaksi.root) == 2);
+    assert(barang->stok == 1 && barang->tersedia);
     assert(cariKodeTransaksi(transaksi.root, "TR001"));
     assert(cariKodeTransaksi(transaksi.root, "TR003"));
 

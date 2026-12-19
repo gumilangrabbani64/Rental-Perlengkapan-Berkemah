@@ -22,6 +22,14 @@ NodeTransaksi* sisipkan(NodeTransaksi* root, const Transaksi& data) {
     return root;
 }
 
+NodeTransaksi* cariNode(NodeTransaksi* root, const std::string& kode) {
+    NodeTransaksi* current = root;
+    while (current != nullptr && current->info.kodeTransaksi != kode) {
+        current = kode < current->info.kodeTransaksi ? current->left : current->right;
+    }
+    return current;
+}
+
 NodeTransaksi* nodeMinimum(NodeTransaksi* root) {
     NodeTransaksi* current = root;
     while (current != nullptr && current->left != nullptr) {
@@ -62,7 +70,8 @@ NodeTransaksi* hapusNode(NodeTransaksi* root, const std::string& kode, bool& ber
 void cetakTransaksi(const Transaksi& data) {
     std::cout << data.kodeTransaksi << " | " << data.kodeBarang << " | " << data.kodeCabang
               << " | " << data.namaPenyewa << " | " << data.lamaHari
-              << " hari | Rp" << data.totalBiaya << '\n';
+              << " hari | Rp" << data.totalBiaya
+              << " | " << (data.sudahDikembalikan ? "Dikembalikan" : "Masih disewa") << '\n';
 }
 }
 
@@ -136,12 +145,41 @@ bool tambahTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::string&
                  && static_cast<double>(lamaHari) <= std::numeric_limits<double>::max() / std::max(1.0, barang->tarifPerHari);
     if (valid) {
         Transaksi data{kodeTransaksi, kodeBarang, kodeCabang, namaPenyewa, lamaHari,
-                       barang->tarifPerHari * lamaHari};
+                       barang->tarifPerHari * lamaHari, false};
         tree.root = sisipkan(tree.root, data);
         barang->stok -= 1;
         barang->tersedia = barang->stok > 0;
     }
     return valid;
+}
+
+bool kembalikanTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::string& kode) {
+    // I.S. Transaksi aktif dan perlengkapan asal masih tercatat pada cabang.
+    // F.S. Satu unit stok dikembalikan tepat satu kali dan transaksi ditandai selesai.
+    NodeTransaksi* node = cariNode(tree.root, kode);
+    bool berhasil = false;
+    if (node != nullptr && !node->info.sudahDikembalikan) {
+        Cabang* lokasi = findCabang(cabang, node->info.kodeCabang);
+        Perlengkapan* barang = findPerlengkapan(lokasi, node->info.kodeBarang);
+        if (barang != nullptr && barang->stok < std::numeric_limits<int>::max()) {
+            barang->stok += 1;
+            barang->tersedia = true;
+            node->info.sudahDikembalikan = true;
+            berhasil = true;
+        }
+    }
+    return berhasil;
+}
+
+bool hapusTransaksiAman(TreeTransaksi& tree, const std::string& kode) {
+    // I.S. Kode transaksi diberikan.
+    // F.S. Catatan hanya boleh dihapus setelah barang dikembalikan.
+    NodeTransaksi* node = cariNode(tree.root, kode);
+    bool berhasil = node != nullptr && node->info.sudahDikembalikan;
+    if (berhasil) {
+        berhasil = hapusTransaksi(tree, kode);
+    }
+    return berhasil;
 }
 
 bool hapusTransaksi(TreeTransaksi& tree, const std::string& kode) {

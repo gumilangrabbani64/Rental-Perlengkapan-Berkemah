@@ -98,9 +98,10 @@ void menuTransaksi(TreeTransaksi& tree, ListCabang& list) {
     int pilihan = -1;
     while (pilihan != 0) {
         if (!bacaAngka("\n--- MENU TRANSAKSI BST ---\n"
-                       "1. Catat penyewaan\n2. Cari kode transaksi\n3. Hapus transaksi\n"
-                       "4. Tampilkan inorder\n5. Tampilkan preorder\n6. Tampilkan postorder\n"
-                       "7. Statistik dan pendapatan\n8. Laporan rentang kode\n0. Kembali\nPilihan: ", pilihan)) {
+                       "1. Catat penyewaan\n2. Cari kode transaksi\n3. Kembalikan perlengkapan\n"
+                       "4. Hapus transaksi selesai\n5. Tampilkan inorder\n6. Tampilkan preorder\n"
+                       "7. Tampilkan postorder\n8. Statistik dan pendapatan\n9. Laporan rentang kode\n"
+                       "0. Kembali\nPilihan: ", pilihan)) {
             if (std::cin.eof()) pilihan = 0;
             continue;
         }
@@ -122,22 +123,29 @@ void menuTransaksi(TreeTransaksi& tree, ListCabang& list) {
             }
         } else if (pilihan == 3) {
             std::string kode;
-            if (bacaToken("Kode transaksi: ", kode)) {
-                std::cout << (hapusTransaksi(tree, kode)
-                    ? "Transaksi dihapus dari BST (stok tidak dikembalikan).\n"
-                    : "Transaksi tidak ditemukan.\n");
+            if (bacaToken("Kode transaksi yang dikembalikan: ", kode)) {
+                std::cout << (kembalikanTransaksi(tree, list, kode)
+                    ? "Pengembalian berhasil; stok bertambah satu.\n"
+                    : "Gagal: transaksi tidak ditemukan, sudah dikembalikan, atau barang tidak tersedia.\n");
             }
         } else if (pilihan == 4) {
-            tampilkanInOrder(tree.root);
+            std::string kode;
+            if (bacaToken("Kode transaksi selesai: ", kode)) {
+                std::cout << (hapusTransaksiAman(tree, kode)
+                    ? "Catatan transaksi selesai dihapus.\n"
+                    : "Gagal: transaksi tidak ditemukan atau barang belum dikembalikan.\n");
+            }
         } else if (pilihan == 5) {
-            tampilkanPreOrder(tree.root);
+            tampilkanInOrder(tree.root);
         } else if (pilihan == 6) {
-            tampilkanPostOrder(tree.root);
+            tampilkanPreOrder(tree.root);
         } else if (pilihan == 7) {
+            tampilkanPostOrder(tree.root);
+        } else if (pilihan == 8) {
             std::cout << "Jumlah transaksi: " << jumlahTransaksi(tree.root)
                       << "\nTinggi BST: " << tinggiTree(tree.root)
                       << "\nTotal pendapatan tercatat: Rp" << totalPendapatan(tree.root) << '\n';
-        } else if (pilihan == 8) {
+        } else if (pilihan == 9) {
             std::string awal, akhir;
             if (bacaToken("Kode awal: ", awal) && bacaToken("Kode akhir: ", akhir)) {
                 if (awal <= akhir) {
@@ -151,7 +159,8 @@ void menuTransaksi(TreeTransaksi& tree, ListCabang& list) {
         }
     }
 }
-}
+
+} // namespace
 
 int main() {
     ListCabang cabang;
