@@ -160,6 +160,8 @@ void menuTransaksi(TreeTransaksi& tree, ListCabang& list) {
     }
 }
 
+} // namespace
+
 int main() {
     ListCabang cabang;
     TreeTransaksi transaksi;
