@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <iomanip>
+#include <cmath>
 
 void createListCabang(ListCabang& list) {
     // I.S. List cabang boleh belum terinisialisasi.
@@ -72,7 +73,7 @@ bool tambahPerlengkapan(Cabang* cabang, const std::string& kode, const std::stri
     // I.S. Cabang terdefinisi dan data perlengkapan diberikan.
     // F.S. Perlengkapan baru disisipkan di awal list child jika data valid dan kode unik pada cabang.
     bool berhasil = false;
-    if (cabang != nullptr && !kode.empty() && !nama.empty() && stok >= 0 && tarif >= 0.0
+    if (cabang != nullptr && !kode.empty() && !nama.empty() && stok >= 0 && std::isfinite(tarif) && tarif >= 0.0
         && findPerlengkapan(cabang, kode) == nullptr) {
         Perlengkapan* baru = new Perlengkapan{kode, nama, stok, tarif, stok > 0, cabang->first};
         cabang->first = baru;
