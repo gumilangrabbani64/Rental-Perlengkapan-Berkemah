@@ -84,6 +84,27 @@ bool adaReferensiPerlengkapan(NodeTransaksi* root, const std::string& kodeCabang
     return ditemukan;
 }
 
+bool hapusPerlengkapanAman(TreeTransaksi& tree, ListCabang& cabang, const std::string& kodeCabang, const std::string& kodeBarang) {
+    // I.S. Data cabang, perlengkapan, dan BST transaksi terdefinisi.
+    // F.S. Perlengkapan dihapus hanya jika tidak memiliki referensi transaksi.
+    bool berhasil = false;
+    if (!adaReferensiPerlengkapan(tree.root, kodeCabang, kodeBarang)) {
+        berhasil = hapusPerlengkapan(findCabang(cabang, kodeCabang), kodeBarang);
+    }
+    return berhasil;
+}
+
+bool pindahPerlengkapanAman(TreeTransaksi& tree, ListCabang& cabang, const std::string& kodeBarang,
+                            const std::string& asal, const std::string& tujuan) {
+    // I.S. Data cabang, perlengkapan, dan BST transaksi terdefinisi.
+    // F.S. Perlengkapan dipindahkan hanya jika tidak memiliki referensi transaksi.
+    bool berhasil = false;
+    if (!adaReferensiPerlengkapan(tree.root, asal, kodeBarang)) {
+        berhasil = pindahPerlengkapan(cabang, kodeBarang, asal, tujuan);
+    }
+    return berhasil;
+}
+
 bool cariKodeTransaksi(NodeTransaksi* root, const std::string& kode) {
     // I.S. Root BST dan kode transaksi diberikan.
     // F.S. Mengembalikan true jika kode ditemukan.
