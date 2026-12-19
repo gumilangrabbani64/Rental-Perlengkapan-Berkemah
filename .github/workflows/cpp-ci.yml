@@ -1,0 +1,26 @@
+name: C++ CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up compiler
+        run: sudo apt-get update && sudo apt-get install -y g++
+
+      - name: Build application
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude src/main.cpp src/cabang.cpp src/transaksi.cpp -o rental
+
+      - name: Build smoke tests
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude tests/smoke_test.cpp src/cabang.cpp src/transaksi.cpp -o smoke_test
+
+      - name: Run smoke tests
+        run: ./smoke_test
