@@ -34,6 +34,8 @@ int main() {
     Perlengkapan* barang = findPerlengkapan(findCabang(cabang, "CB01"), "BRG01");
     assert(barang != nullptr && barang->stok == 0 && !barang->tersedia);
     assert(cariKodeTransaksi(transaksi.root, "TR001"));
+    assert(adaReferensiPerlengkapan(transaksi.root, "CB01", "BRG01"));
+    assert(!adaReferensiPerlengkapan(transaksi.root, "CB02", "BRG01"));
     assert(!cariKodeTransaksi(transaksi.root, "TR999"));
     assert(jumlahTransaksi(transaksi.root) == 3);
     assert(tinggiTree(transaksi.root) == 2);
@@ -46,6 +48,12 @@ int main() {
     assert(cariKodeTransaksi(transaksi.root, "TR001"));
     assert(cariKodeTransaksi(transaksi.root, "TR003"));
 
+    assert(adaReferensiPerlengkapan(transaksi.root, "CB01", "BRG01"));
+    // Perlengkapan tidak boleh dipindah atau dihapus selama dirujuk transaksi.
+    assert(!pindahPerlengkapan(cabang, "BRG01", "CB01", "CB02"));
+    assert(!hapusPerlengkapan(findCabang(cabang, "CB01"), "BRG01"));
+    hapusSemuaTransaksi(transaksi.root);
+    assert(!adaReferensiPerlengkapan(transaksi.root, "CB01", "BRG01"));
     assert(pindahPerlengkapan(cabang, "BRG01", "CB01", "CB02"));
     assert(findPerlengkapan(findCabang(cabang, "CB01"), "BRG01") == nullptr);
     assert(findPerlengkapan(findCabang(cabang, "CB02"), "BRG01") != nullptr);
@@ -53,7 +61,6 @@ int main() {
     assert(hapusPerlengkapan(findCabang(cabang, "CB02"), "BRG01"));
     assert(hapusCabang(cabang, "CB02"));
 
-    hapusSemuaTransaksi(transaksi.root);
     hapusSemuaData(cabang);
     assert(transaksi.root == nullptr);
     assert(cabang.first == nullptr && cabang.last == nullptr);
