@@ -72,23 +72,17 @@ void menuCabang(ListCabang& list, TreeTransaksi& tree) {
         } else if (pilihan == 4) {
             std::string kodeCabang, kode;
             if (bacaToken("Kode cabang: ", kodeCabang) && bacaToken("Kode barang: ", kode)) {
-                if (adaReferensiPerlengkapan(tree.root, kodeCabang, kode)) {
-                    std::cout << "Gagal: perlengkapan masih dirujuk riwayat transaksi.\n";
-                } else {
-                    std::cout << (hapusPerlengkapan(findCabang(list, kodeCabang), kode)
-                        ? "Perlengkapan dihapus.\n" : "Data tidak ditemukan.\n");
-                }
+                std::cout << (hapusPerlengkapanAman(tree, list, kodeCabang, kode)
+                    ? "Perlengkapan dihapus.\n"
+                    : "Gagal: data tidak ditemukan atau masih dirujuk transaksi.\n");
             }
         } else if (pilihan == 5) {
             std::string kode, asal, tujuan;
             if (bacaToken("Kode barang: ", kode) && bacaToken("Kode cabang asal: ", asal)
                 && bacaToken("Kode cabang tujuan: ", tujuan)) {
-                if (adaReferensiPerlengkapan(tree.root, asal, kode)) {
-                    std::cout << "Gagal: perlengkapan masih dirujuk riwayat transaksi.\n";
-                } else {
-                    std::cout << (pindahPerlengkapan(list, kode, asal, tujuan)
-                        ? "Perlengkapan dipindahkan.\n" : "Gagal memindahkan perlengkapan.\n");
-                }
+                std::cout << (pindahPerlengkapanAman(tree, list, kode, asal, tujuan)
+                    ? "Perlengkapan dipindahkan.\n"
+                    : "Gagal: data tidak valid, duplikat, atau masih dirujuk transaksi.\n");
             }
         } else if (pilihan == 6) {
             tampilkanCabang(list);
