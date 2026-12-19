@@ -9,26 +9,31 @@ Aplikasi konsol Tugas Besar mata kuliah **Struktur Data**, dibuat menggunakan C+
   - Fadhlurrahman Azra — 103012400127
   - Gumilang Abdillah Rabbani — 103012400267
 
-## Struktur data
-- **MLL-00 (relasi 1-N):** parent berupa doubly linked list cabang (first, last, next, prev); setiap cabang memiliki child berupa singly linked list perlengkapan (first, next).
-- **BST:** node transaksi diurutkan berdasarkan kodeTransaksi; mendukung penyisipan, pencarian, penghapusan, traversal, statistik, dan laporan rentang.
+## Kesesuaian struktur data dan ADT
+- **MLL-00 (1-N):** parent berupa doubly linked list Cabang dengan `first`, `last`, `next`, dan `prev`. Setiap Cabang memiliki child berupa singly linked list Perlengkapan dengan `first` dan `next`.
+- **BST:** setiap node transaksi memiliki maksimal dua anak (`left` dan `right`) dan diurutkan berdasarkan `kodeTransaksi`.
+- ADT parent dan child dipisah dari program utama melalui `include/` dan `src/`.
+- Penyisipan parent menggunakan insert last, sedangkan penyisipan child menggunakan insert first.
+- ADT dasar list tidak menambah atau menghapus pointer standar dari model yang digunakan.
+- Tidak menggunakan variabel global, `break`, atau `return` di dalam perulangan.
+- Subprogram dilengkapi komentar Initial State (I.S.) dan Final State (F.S.).
+- Implementasi aplikasi menggunakan header untuk I/O dan string; validasi numerik dilakukan tanpa header matematika tambahan.
 
 ## Fitur
 ### Cabang dan perlengkapan
-- Menambah dan menampilkan cabang.
-- Menambah, mencari, menampilkan, menghapus, dan memindahkan perlengkapan antar-cabang.
-- Validasi kode kosong/duplikat, stok negatif, serta tarif negatif atau bukan angka hingga.
-- Kode perlengkapan unik dalam satu cabang; kode yang sama masih dapat digunakan pada cabang berbeda.
-- Cabang hanya dapat dihapus jika child list-nya kosong.
+- Menambah, menampilkan, dan menghapus cabang kosong.
+- Menambah, menampilkan, menghapus, dan memindahkan perlengkapan antar-cabang.
+- Kode perlengkapan unik dalam satu cabang; kode yang sama boleh ada di cabang berbeda.
+- Menolak stok negatif, tarif negatif, nilai tarif bukan angka, serta tarif di luar rentang finite double.
+- Melindungi data perlengkapan dari penghapusan/pemindahan selama masih direferensikan transaksi.
 
 ### Transaksi penyewaan
 - Mencatat transaksi dengan kode unik.
-- Memvalidasi cabang, perlengkapan, stok, nama penyewa, durasi positif, dan tarif yang valid.
-- Mengurangi stok satu unit setelah transaksi berhasil.
-- Mencatat status pengembalian; stok bertambah tepat satu kali saat pengembalian sah.
-- Mencegah penghapusan transaksi yang barangnya belum dikembalikan.
-- Melindungi perlengkapan dari penghapusan/pemindahan ketika masih direferensikan oleh transaksi yang tersimpan.
-- Mendukung pencarian, penghapusan node BST, traversal inorder/preorder/postorder, jumlah node, tinggi tree, total pendapatan tercatat, dan laporan rentang kode inklusif.
+- Memvalidasi cabang, perlengkapan, stok, nama penyewa, durasi positif, dan tarif.
+- Mengurangi stok setelah penyewaan berhasil.
+- Mengembalikan stok tepat satu kali saat transaksi dikembalikan.
+- Menolak pengembalian ganda dan penghapusan transaksi yang belum dikembalikan melalui menu aplikasi.
+- Mendukung pencarian, penghapusan BST, traversal inorder/preorder/postorder, jumlah node, tinggi tree, total biaya transaksi tercatat, dan laporan rentang kode inklusif.
 
 ## Build dan menjalankan
 Pastikan compiler GCC/MinGW atau Clang dengan dukungan C++17 tersedia.
@@ -46,22 +51,21 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude src/main.cpp src/caban
 ```
 
 ## Pengujian
-Jalankan smoke test secara manual:
+Kompilasi dan jalankan smoke test:
 ```bash
 g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude tests/smoke_test.cpp src/cabang.cpp src/transaksi.cpp -o smoke_test
 ./smoke_test
 ```
 
-GitHub Actions menjalankan:
-1. Build aplikasi dengan peringatan compiler sebagai error.
-2. Build dan menjalankan smoke test untuk operasi MLL-00 dan BST, validasi input data, penghapusan node dengan dua anak, serta proteksi referensi transaksi.
-3. Build dan menjalankan smoke test dengan AddressSanitizer dan UndefinedBehaviorSanitizer.
-4. Memastikan aplikasi dapat keluar dengan input menu normal.
+GitHub Actions memeriksa:
+1. Build aplikasi dengan warning sebagai error.
+2. Build dan jalankan smoke test ADT, transaksi, validasi tarif, pengembalian, serta penghapusan BST.
+3. Build dan jalankan smoke test dengan AddressSanitizer dan UndefinedBehaviorSanitizer.
+4. Jalankan skenario menu end-to-end dari fixture input.
+5. Memastikan aplikasi keluar normal.
 
 ## Batasan yang diketahui
-- Data hanya disimpan di memori; menutup aplikasi akan menghapus seluruh data. Gunakan ekspor/penyimpanan file hanya jika fitur tersebut diminta dalam spesifikasi tugas.
-- Data hanya disimpan di memori dan akan kosong saat aplikasi ditutup.
-- Pengembalian barang harus dilakukan melalui menu pengembalian; operasi ini menolak pengembalian ganda.
-- Catatan transaksi hanya dapat dihapus melalui menu aman setelah barang dikembalikan. Fungsi hapus BST tingkat rendah tetap tersedia untuk operasi struktur data.
-- Perlindungan referensi perlengkapan berlaku pada operasi aman yang digunakan aplikasi. Fungsi ADT dasar hapusPerlengkapan dan pindahPerlengkapan tetap merupakan operasi list tingkat rendah dan tidak menerima konteks BST.
-- Belum tersedia database, autentikasi, pembayaran, atau penyimpanan persisten; aplikasi ditujukan sebagai implementasi pembelajaran struktur data.
+- Data disimpan di memori dan akan kosong saat aplikasi ditutup. Penyimpanan permanen tidak ditambahkan karena bukan requirement pada instruksi umum yang diberikan.
+- Fitur database, autentikasi, pembayaran, dan antarmuka grafis tidak termasuk cakupan implementasi struktur data ini.
+- Operasi penghapusan BST tingkat rendah tersedia untuk mempelajari ADT; menu aplikasi menggunakan penghapusan aman setelah pengembalian.
+- BST menggunakan struktur BST biasa sesuai materi, bukan AVL/Red-Black Tree. Karena itu, tinggi dapat memburuk menjadi linear jika urutan input sudah terurut.
