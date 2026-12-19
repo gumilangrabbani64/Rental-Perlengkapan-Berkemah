@@ -50,8 +50,9 @@ NodeTransaksi* hapusNode(NodeTransaksi* root, const std::string& kode, bool& ber
         }
         NodeTransaksi* successor = nodeMinimum(root->right);
         root->info = successor->info;
-        bool terhapus = false;
-        root->right = hapusNode(root->right, successor->info.kodeTransaksi, terhapus);
+        bool nodePenggantiTerhapus = false;
+        root->right = hapusNode(root->right, successor->info.kodeTransaksi, nodePenggantiTerhapus);
+        (void)nodePenggantiTerhapus;
     }
     return root;
 }
