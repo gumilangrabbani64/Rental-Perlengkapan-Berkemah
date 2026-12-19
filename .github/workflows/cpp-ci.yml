@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -24,3 +27,12 @@ jobs:
 
       - name: Run smoke tests
         run: ./smoke_test
+
+      - name: Build with address and undefined behavior sanitizers
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -g -Iinclude tests/smoke_test.cpp src/cabang.cpp src/transaksi.cpp -o smoke_test_sanitized
+
+      - name: Run sanitized smoke tests
+        run: ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./smoke_test_sanitized
+
+      - name: Verify clean application exit
+        run: printf '0\n' | ./rental
