@@ -112,28 +112,28 @@ void menuTransaksi(TreeTransaksi& tree, ListCabang& list) {
                 && bacaToken("Kode barang: ", barang) && bacaBaris("Nama penyewa: ", penyewa)
                 && bacaAngka("Lama sewa (hari): ", hari)) {
                 std::cout << (tambahTransaksi(tree, list, kode, cabang, barang, penyewa, hari)
-                    ? "Transaksi berhasil dicatat.\\n"
-                    : "Gagal: periksa kode unik, cabang, barang, stok, tarif, dan durasi.\\n");
+                    ? "Transaksi berhasil dicatat.\n"
+                    : "Gagal: periksa kode unik, cabang, barang, stok, tarif, dan durasi.\n");
             }
         } else if (pilihan == 2) {
             std::string kode;
             if (bacaToken("Kode transaksi: ", kode)) {
                 std::cout << (cariKodeTransaksi(tree.root, kode)
-                    ? "Transaksi ditemukan.\\n" : "Transaksi tidak ditemukan.\\n");
+                    ? "Transaksi ditemukan.\n" : "Transaksi tidak ditemukan.\n");
             }
         } else if (pilihan == 3) {
             std::string kode;
             if (bacaToken("Kode transaksi yang dikembalikan: ", kode)) {
                 std::cout << (kembalikanTransaksi(tree, list, kode)
-                    ? "Pengembalian berhasil; stok bertambah satu.\\n"
-                    : "Gagal: transaksi tidak ditemukan, sudah dikembalikan, atau barang tidak tersedia.\\n");
+                    ? "Pengembalian berhasil; stok bertambah satu.\n"
+                    : "Gagal: transaksi tidak ditemukan, sudah dikembalikan, atau barang tidak tersedia.\n");
             }
         } else if (pilihan == 4) {
             std::string kode;
             if (bacaToken("Kode transaksi selesai: ", kode)) {
                 std::cout << (hapusTransaksiAman(tree, kode)
-                    ? "Catatan transaksi selesai dihapus.\\n"
-                    : "Gagal: transaksi tidak ditemukan atau barang belum dikembalikan.\\n");
+                    ? "Catatan transaksi selesai dihapus.\n"
+                    : "Gagal: transaksi tidak ditemukan atau barang belum dikembalikan.\n");
             }
         } else if (pilihan == 5) {
             tampilkanInOrder(tree.root);
@@ -143,19 +143,19 @@ void menuTransaksi(TreeTransaksi& tree, ListCabang& list) {
             tampilkanPostOrder(tree.root);
         } else if (pilihan == 8) {
             std::cout << "Jumlah transaksi: " << jumlahTransaksi(tree.root)
-                      << "\\nTinggi BST: " << tinggiTree(tree.root)
-                      << "\\nTotal pendapatan tercatat: Rp" << totalPendapatan(tree.root) << '\\n';
+                      << "\nTinggi BST: " << tinggiTree(tree.root)
+                      << "\nTotal pendapatan tercatat: Rp" << totalPendapatan(tree.root) << '\n';
         } else if (pilihan == 9) {
             std::string awal, akhir;
             if (bacaToken("Kode awal: ", awal) && bacaToken("Kode akhir: ", akhir)) {
                 if (awal <= akhir) {
                     laporanRentangKode(tree.root, awal, akhir);
                 } else {
-                    std::cout << "Rentang tidak valid: kode awal lebih besar dari kode akhir.\\n";
+                    std::cout << "Rentang tidak valid: kode awal lebih besar dari kode akhir.\n";
                 }
             }
         } else if (pilihan != 0) {
-            std::cout << "Pilihan tidak valid.\\n";
+            std::cout << "Pilihan tidak valid.\n";
         }
     }
 }
