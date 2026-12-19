@@ -24,6 +24,7 @@ int main() {
     assert(!tambahPerlengkapan(findCabang(cabang, "CB01"), "BRG01", "Tenda lain", 1, 10000.0));
     assert(!tambahPerlengkapan(findCabang(cabang, "CB01"), "BRG02", "Stok negatif", -1, 10000.0));
     assert(!tambahPerlengkapan(nullptr, "BRG03", "Cabang tidak ada", 1, 10000.0));
+    assert(!tambahPerlengkapan(findCabang(cabang, "CB02"), "BRG04", "Tarif tak hingga", 1, std::numeric_limits<double>::infinity()));
 
     assert(tambahTransaksi(transaksi, cabang, "TR002", "CB01", "BRG01", "Alya", 2));
     assert(tambahTransaksi(transaksi, cabang, "TR001", "CB01", "BRG01", "Bima", 1));
