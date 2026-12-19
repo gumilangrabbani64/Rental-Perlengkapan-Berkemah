@@ -70,7 +70,8 @@ NodeTransaksi* hapusNode(NodeTransaksi* root, const std::string& kode, bool& ber
 void cetakTransaksi(const Transaksi& data) {
     std::cout << data.kodeTransaksi << " | " << data.kodeBarang << " | " << data.kodeCabang
               << " | " << data.namaPenyewa << " | " << data.lamaHari
-              << " hari | Rp" << data.totalBiaya << '\n';
+              << " hari | Rp" << data.totalBiaya
+              << " | " << (data.sudahDikembalikan ? "Dikembalikan" : "Masih disewa") << '\n';
 }
 }
 
