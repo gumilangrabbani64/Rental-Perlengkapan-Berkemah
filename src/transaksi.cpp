@@ -110,7 +110,9 @@ bool tambahTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::string&
     Perlengkapan* barang = findPerlengkapan(lokasi, kodeBarang);
     bool valid = !kodeTransaksi.empty() && !namaPenyewa.empty() && lamaHari > 0
                  && !cariKodeTransaksi(tree.root, kodeTransaksi)
-                 && barang != nullptr && barang->stok > 0 && std::isfinite(barang->tarifPerHari)\n                 && barang->tarifPerHari >= 0.0\n                 && static_cast<double>(lamaHari) <= std::numeric_limits<double>::max() / std::max(1.0, barang->tarifPerHari);
+                 && barang != nullptr && barang->stok > 0 && std::isfinite(barang->tarifPerHari)
+                 && barang->tarifPerHari >= 0.0
+                 && static_cast<double>(lamaHari) <= std::numeric_limits<double>::max() / std::max(1.0, barang->tarifPerHari);
     if (valid) {
         Transaksi data{kodeTransaksi, kodeBarang, kodeCabang, namaPenyewa, lamaHari,
                        barang->tarifPerHari * lamaHari};
