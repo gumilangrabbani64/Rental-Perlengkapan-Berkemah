@@ -3,6 +3,7 @@
 
 #include <cassert>
 #include <iostream>
+#include <limits>
 
 int main() {
     ListCabang cabang;
@@ -49,20 +50,17 @@ int main() {
     assert(cariKodeTransaksi(transaksi.root, "TR003"));
 
     assert(adaReferensiPerlengkapan(transaksi.root, "CB01", "BRG01"));
-    // Lapisan aplikasi wajib menolak operasi mutasi saat referensi transaksi masih ada.
-    // ADT list tidak bergantung pada BST; karena itu guard diuji melalui predicate referensi.
-    if (!adaReferensiPerlengkapan(transaksi.root, "CB01", "BRG01")) {
-        assert(pindahPerlengkapan(cabang, "BRG01", "CB01", "CB02"));
-    } else {
-        assert(findPerlengkapan(findCabang(cabang, "CB01"), "BRG01") != nullptr);
-    }
+    // Operasi bisnis aman harus menolak mutasi yang merusak referensi historis.
+    assert(!pindahPerlengkapanAman(transaksi, cabang, "BRG01", "CB01", "CB02"));
+    assert(!hapusPerlengkapanAman(transaksi, cabang, "CB01", "BRG01"));
+    assert(findPerlengkapan(findCabang(cabang, "CB01"), "BRG01") != nullptr);
     hapusSemuaTransaksi(transaksi.root);
     assert(!adaReferensiPerlengkapan(transaksi.root, "CB01", "BRG01"));
-    assert(pindahPerlengkapan(cabang, "BRG01", "CB01", "CB02"));
+    assert(pindahPerlengkapanAman(transaksi, cabang, "BRG01", "CB01", "CB02"));
     assert(findPerlengkapan(findCabang(cabang, "CB01"), "BRG01") == nullptr);
     assert(findPerlengkapan(findCabang(cabang, "CB02"), "BRG01") != nullptr);
     assert(!hapusCabang(cabang, "CB02"));
-    assert(hapusPerlengkapan(findCabang(cabang, "CB02"), "BRG01"));
+    assert(hapusPerlengkapanAman(transaksi, cabang, "CB02", "BRG01"));
     assert(hapusCabang(cabang, "CB02"));
 
     hapusSemuaData(cabang);
