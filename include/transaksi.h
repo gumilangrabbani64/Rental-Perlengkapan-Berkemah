@@ -11,6 +11,7 @@ struct Transaksi {
     std::string namaPenyewa;
     int lamaHari;
     double totalBiaya;
+    bool sudahDikembalikan;
 };
 
 struct NodeTransaksi {
@@ -31,6 +32,8 @@ bool pindahPerlengkapanAman(TreeTransaksi& tree, ListCabang& cabang, const std::
 bool tambahTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::string& kodeTransaksi,
                      const std::string& kodeCabang, const std::string& kodeBarang,
                      const std::string& namaPenyewa, int lamaHari);
+bool kembalikanTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::string& kode);
+bool hapusTransaksiAman(TreeTransaksi& tree, const std::string& kode);
 bool hapusTransaksi(TreeTransaksi& tree, const std::string& kode);
 void tampilkanInOrder(NodeTransaksi* root);
 void tampilkanPreOrder(NodeTransaksi* root);
