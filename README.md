@@ -1,6 +1,6 @@
 # Rental Perlengkapan Berkemah Antar-Cabang
 
-Aplikasi konsol Tugas Besar mata kuliah **Struktur Data**, dibuat dengan C++17.
+Aplikasi konsol Tugas Besar mata kuliah **Struktur Data**, dibuat menggunakan C++17.
 
 ## Identitas proyek
 - Topik: Rental Perlengkapan Berkemah Antar-Cabang (Topik 1 – Kelompok Kopdes)
@@ -11,47 +11,53 @@ Aplikasi konsol Tugas Besar mata kuliah **Struktur Data**, dibuat dengan C++17.
 
 ## Struktur data
 - **MLL-00 (relasi 1-N):** parent berupa doubly linked list cabang (first, last, next, prev); setiap cabang memiliki child berupa singly linked list perlengkapan (first, next).
-- **BST:** node transaksi diurutkan berdasarkan kodeTransaksi; operasi pencarian, penyisipan, penghapusan, dan traversal menggunakan struktur pohon.
+- **BST:** node transaksi diurutkan berdasarkan kodeTransaksi; mendukung penyisipan, pencarian, penghapusan, traversal, statistik, dan laporan rentang.
 
 ## Fitur
 ### Cabang dan perlengkapan
-- Menambah, mencari, menampilkan, dan menghapus cabang.
-- Menambah, mencari, menampilkan, dan menghapus perlengkapan pada cabang.
-- Memindahkan perlengkapan antar-cabang.
-- Validasi kode duplikat pada cabang yang sama, data kosong, stok negatif, dan tarif negatif.
-- Menampilkan relasi cabang beserta perlengkapan dan stoknya.
+- Menambah dan menampilkan cabang.
+- Menambah, mencari, menampilkan, menghapus, dan memindahkan perlengkapan antar-cabang.
+- Validasi kode kosong/duplikat, stok negatif, serta tarif negatif atau bukan angka hingga.
+- Kode perlengkapan unik dalam satu cabang; kode yang sama masih dapat digunakan pada cabang berbeda.
+- Cabang hanya dapat dihapus jika child list-nya kosong.
 
 ### Transaksi penyewaan
 - Mencatat transaksi dengan kode unik.
-- Validasi cabang, barang, stok, nama penyewa, dan durasi sewa.
-- Mengurangi stok setelah transaksi berhasil.
-- Pencarian BST dan penghapusan node BST.
-- Traversal inorder, preorder, dan postorder.
-- Statistik jumlah node, tinggi BST, total pendapatan tercatat, serta laporan rentang kode inklusif.
+- Memvalidasi cabang, perlengkapan, stok, nama penyewa, durasi positif, dan tarif yang valid.
+- Mengurangi stok satu unit setelah transaksi berhasil.
+- Melindungi perlengkapan dari penghapusan/pemindahan ketika masih direferensikan oleh transaksi yang tersimpan.
+- Mendukung pencarian, penghapusan node BST, traversal inorder/preorder/postorder, jumlah node, tinggi tree, total pendapatan tercatat, dan laporan rentang kode inklusif.
 
 ## Build dan menjalankan
-Pastikan compiler C++17 tersedia (GCC/MinGW atau Clang).
+Pastikan compiler GCC/MinGW atau Clang dengan dukungan C++17 tersedia.
 
 Linux/macOS:
 ```bash
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/cabang.cpp src/transaksi.cpp -o rental
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude src/main.cpp src/cabang.cpp src/transaksi.cpp -o rental
 ./rental
 ```
 
 Windows PowerShell (MinGW g++):
 ```powershell
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/cabang.cpp src/transaksi.cpp -o rental.exe
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude src/main.cpp src/cabang.cpp src/transaksi.cpp -o rental.exe
 .\rental.exe
 ```
 
-## Pengujian otomatis
-Workflow GitHub Actions pada .github/workflows/cpp-ci.yml:
-1. Mengompilasi aplikasi dengan C++17 dan peringatan ketat (-Werror).
-2. Mengompilasi smoke test.
-3. Menjalankan smoke test untuk validasi operasi dasar MLL-00, transaksi BST, validasi fungsi, dan penghapusan node dengan dua anak.
+## Pengujian
+Jalankan smoke test secara manual:
+```bash
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude tests/smoke_test.cpp src/cabang.cpp src/transaksi.cpp -o smoke_test
+./smoke_test
+```
 
-## Batasan versi saat ini
-- Data disimpan di memori; data akan kembali kosong setelah aplikasi ditutup.
-- Menghapus transaksi menghapus catatan dari BST dan **tidak mengembalikan stok**. Penghapusan catatan tidak dianggap sebagai proses pengembalian barang.
-- Kode perlengkapan dicek unik pada masing-masing cabang, bukan secara global.
-- Program ini merupakan implementasi tugas struktur data, belum merupakan sistem produksi dengan autentikasi, penyimpanan database, atau pencatatan pembayaran nyata.
+GitHub Actions menjalankan:
+1. Build aplikasi dengan peringatan compiler sebagai error.
+2. Build dan menjalankan smoke test untuk operasi MLL-00 dan BST, validasi input data, penghapusan node dengan dua anak, serta proteksi referensi transaksi.
+3. Build dan menjalankan smoke test dengan AddressSanitizer dan UndefinedBehaviorSanitizer.
+4. Memastikan aplikasi dapat keluar dengan input menu normal.
+
+## Batasan yang diketahui
+- Data hanya disimpan di memori dan akan kosong saat aplikasi ditutup.
+- Penghapusan transaksi adalah penghapusan catatan dari BST, **bukan pengembalian barang**; stok tidak otomatis bertambah. Fitur proses pengembalian barang belum diimplementasikan.
+- Perlindungan referensi perlengkapan berlaku pada operasi aman yang digunakan aplikasi. Fungsi ADT dasar hapusPerlengkapan dan pindahPerlengkapan tetap merupakan operasi list tingkat rendah dan tidak menerima konteks BST.
+- Belum tersedia database, autentikasi, pembayaran, atau penyimpanan persisten; aplikasi ditujukan sebagai implementasi pembelajaran struktur data.
