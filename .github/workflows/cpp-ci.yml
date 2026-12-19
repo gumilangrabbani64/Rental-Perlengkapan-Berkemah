@@ -34,5 +34,15 @@ jobs:
       - name: Run sanitized smoke tests
         run: ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./smoke_test_sanitized
 
+      - name: Run end-to-end menu scenario
+        run: |
+          ./rental < tests/menu_smoke.in > menu_smoke.out
+          grep -F 'Cabang ditambahkan.' menu_smoke.out
+          grep -F 'Perlengkapan ditambahkan.' menu_smoke.out
+          grep -F 'Transaksi berhasil dicatat.' menu_smoke.out
+          grep -F 'Pengembalian berhasil; stok bertambah satu.' menu_smoke.out
+          grep -F 'Catatan transaksi selesai dihapus.' menu_smoke.out
+          grep -F 'Program selesai.' menu_smoke.out
+
       - name: Verify clean application exit
         run: printf '0\n' | ./rental
