@@ -3,10 +3,14 @@
 #include <iostream>
 
 namespace {
+// I.S. Data transaksi valid dan siap disimpan.
+// F.S. Menghasilkan node baru tanpa anak.
 NodeTransaksi* buatNode(const Transaksi& data) {
     return new NodeTransaksi{data, nullptr, nullptr};
 }
 
+// I.S. Root menunjuk BST valid dan kode data belum ada.
+// F.S. Data disisipkan sesuai aturan BST; root terbaru dikembalikan.
 NodeTransaksi* sisipkan(NodeTransaksi* root, const Transaksi& data) {
     if (root == nullptr) {
         return buatNode(data);
@@ -19,6 +23,8 @@ NodeTransaksi* sisipkan(NodeTransaksi* root, const Transaksi& data) {
     return root;
 }
 
+// I.S. Root BST dan kode transaksi diberikan.
+// F.S. Mengembalikan alamat node jika ditemukan, atau nullptr.
 NodeTransaksi* cariNode(NodeTransaksi* root, const std::string& kode) {
     NodeTransaksi* current = root;
     while (current != nullptr && current->info.kodeTransaksi != kode) {
@@ -27,6 +33,8 @@ NodeTransaksi* cariNode(NodeTransaksi* root, const std::string& kode) {
     return current;
 }
 
+// I.S. Root subtree BST tidak nullptr.
+// F.S. Mengembalikan node berkode terkecil pada subtree.
 NodeTransaksi* nodeMinimum(NodeTransaksi* root) {
     NodeTransaksi* current = root;
     while (current != nullptr && current->left != nullptr) {
@@ -35,6 +43,8 @@ NodeTransaksi* nodeMinimum(NodeTransaksi* root) {
     return current;
 }
 
+// I.S. Root subtree BST dan kode target diberikan.
+// F.S. Node target dihapus jika ada; root subtree terbaru dikembalikan.
 NodeTransaksi* hapusNode(NodeTransaksi* root, const std::string& kode, bool& berhasil) {
     if (root == nullptr) {
         return nullptr;
@@ -64,6 +74,8 @@ NodeTransaksi* hapusNode(NodeTransaksi* root, const std::string& kode, bool& ber
     return root;
 }
 
+// I.S. Data transaksi terdefinisi.
+// F.S. Informasi transaksi dicetak ke layar.
 void cetakTransaksi(const Transaksi& data) {
     std::cout << data.kodeTransaksi << " | " << data.kodeBarang << " | " << data.kodeCabang
               << " | " << data.namaPenyewa << " | " << data.lamaHari
@@ -233,7 +245,9 @@ int tinggiTree(NodeTransaksi* root) {
     // F.S. Mengembalikan tinggi tree dengan tinggi tree kosong = 0.
     int tinggi = 0;
     if (root != nullptr) {
-        tinggi = 1 + (tinggiTree(root->left) > tinggiTree(root->right) ? tinggiTree(root->left) : tinggiTree(root->right));
+        int tinggiKiri = tinggiTree(root->left);
+        int tinggiKanan = tinggiTree(root->right);
+        tinggi = 1 + (tinggiKiri > tinggiKanan ? tinggiKiri : tinggiKanan);
     }
     return tinggi;
 }
