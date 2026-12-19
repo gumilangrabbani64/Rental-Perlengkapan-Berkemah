@@ -15,6 +15,9 @@ Pengujian dilakukan setelah program berhasil dikompilasi dengan C++17.
 1. Catat transaksi dengan kode unik, cabang/barang valid, stok tersedia, dan durasi positif.
 2. Catat transaksi dengan kode duplikat atau stok habis; sistem harus menolak.
 3. Pastikan stok berkurang satu setelah transaksi berhasil.
+4. Kembalikan transaksi aktif; stok harus bertambah satu.
+5. Coba mengembalikan transaksi yang sama lagi; sistem harus menolak tanpa mengubah stok.
+6. Penghapusan transaksi aktif harus ditolak; penghapusan setelah pengembalian harus berhasil.
 4. Cari transaksi berdasarkan kode; hasil ditemukan/tidak ditemukan harus sesuai.
 5. Tampilkan inorder; kode transaksi harus terurut menaik.
 6. Uji preorder dan postorder; seluruh transaksi harus tampil.
@@ -22,5 +25,5 @@ Pengujian dilakukan setelah program berhasil dikompilasi dengan C++17.
 8. Uji statistik jumlah node, tinggi, dan pendapatan.
 9. Uji laporan rentang kode inklusif.
 
-## Batasan versi awal
-Penghapusan transaksi hanya menghapus catatan dari BST dan **tidak mengembalikan stok**. Data masih disimpan di memori dan belum memiliki penyimpanan permanen.
+## Batasan
+Data masih disimpan di memori dan belum memiliki penyimpanan permanen. Penghapusan catatan melalui menu aplikasi hanya diperbolehkan setelah pengembalian berhasil.
