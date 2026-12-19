@@ -25,6 +25,8 @@ Aplikasi konsol Tugas Besar mata kuliah **Struktur Data**, dibuat menggunakan C+
 - Mencatat transaksi dengan kode unik.
 - Memvalidasi cabang, perlengkapan, stok, nama penyewa, durasi positif, dan tarif yang valid.
 - Mengurangi stok satu unit setelah transaksi berhasil.
+- Mencatat status pengembalian; stok bertambah tepat satu kali saat pengembalian sah.
+- Mencegah penghapusan transaksi yang barangnya belum dikembalikan.
 - Melindungi perlengkapan dari penghapusan/pemindahan ketika masih direferensikan oleh transaksi yang tersimpan.
 - Mendukung pencarian, penghapusan node BST, traversal inorder/preorder/postorder, jumlah node, tinggi tree, total pendapatan tercatat, dan laporan rentang kode inklusif.
 
@@ -57,7 +59,9 @@ GitHub Actions menjalankan:
 4. Memastikan aplikasi dapat keluar dengan input menu normal.
 
 ## Batasan yang diketahui
+- Data hanya disimpan di memori; menutup aplikasi akan menghapus seluruh data. Gunakan ekspor/penyimpanan file hanya jika fitur tersebut diminta dalam spesifikasi tugas.
 - Data hanya disimpan di memori dan akan kosong saat aplikasi ditutup.
-- Penghapusan transaksi adalah penghapusan catatan dari BST, **bukan pengembalian barang**; stok tidak otomatis bertambah. Fitur proses pengembalian barang belum diimplementasikan.
+- Pengembalian barang harus dilakukan melalui menu pengembalian; operasi ini menolak pengembalian ganda.
+- Catatan transaksi hanya dapat dihapus melalui menu aman setelah barang dikembalikan. Fungsi hapus BST tingkat rendah tetap tersedia untuk operasi struktur data.
 - Perlindungan referensi perlengkapan berlaku pada operasi aman yang digunakan aplikasi. Fungsi ADT dasar hapusPerlengkapan dan pindahPerlengkapan tetap merupakan operasi list tingkat rendah dan tidak menerima konteks BST.
 - Belum tersedia database, autentikasi, pembayaran, atau penyimpanan persisten; aplikasi ditujukan sebagai implementasi pembelajaran struktur data.
