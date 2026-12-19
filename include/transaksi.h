@@ -25,6 +25,7 @@ struct TreeTransaksi {
 
 void createTree(TreeTransaksi& tree);
 bool cariKodeTransaksi(NodeTransaksi* root, const std::string& kode);
+bool adaReferensiPerlengkapan(NodeTransaksi* root, const std::string& kodeCabang, const std::string& kodeBarang);
 bool tambahTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::string& kodeTransaksi,
                      const std::string& kodeCabang, const std::string& kodeBarang,
                      const std::string& namaPenyewa, int lamaHari);
