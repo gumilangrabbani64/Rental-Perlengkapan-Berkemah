@@ -2,7 +2,6 @@
 #include "transaksi.h"
 
 #include <iostream>
-#include <limits>
 #include <string>
 
 namespace {
@@ -16,7 +15,7 @@ bool bacaAngka(const std::string& prompt, T& nilai) {
         return false;
     }
     std::cin.clear();
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cin.ignore(1000000, '\n');
     std::cout << "Input angka tidak valid. Operasi dibatalkan.\n";
     return false;
 }
