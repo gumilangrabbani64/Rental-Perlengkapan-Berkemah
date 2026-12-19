@@ -10,33 +10,48 @@ int main() {
     createListCabang(cabang);
     createTree(transaksi);
 
+    assert(jumlahTransaksi(transaksi.root) == 0);
+    assert(tinggiTree(transaksi.root) == 0);
+    assert(totalPendapatan(transaksi.root) == 0.0);
+
     assert(tambahCabang(cabang, "CB01", "Cabang Utama", "Bandung"));
     assert(tambahCabang(cabang, "CB02", "Cabang Kedua", "Jakarta"));
     assert(!tambahCabang(cabang, "CB01", "Duplikat", "Alamat"));
-    assert(tambahPerlengkapan(findCabang(cabang, "CB01"), "BRG01", "Tenda", 2, 50000.0));
+    assert(!tambahCabang(cabang, "", "Tanpa Kode", "Alamat"));
+
+    assert(tambahPerlengkapan(findCabang(cabang, "CB01"), "BRG01", "Tenda", 3, 50000.0));
     assert(!tambahPerlengkapan(findCabang(cabang, "CB01"), "BRG01", "Tenda lain", 1, 10000.0));
+    assert(!tambahPerlengkapan(findCabang(cabang, "CB01"), "BRG02", "Stok negatif", -1, 10000.0));
+    assert(!tambahPerlengkapan(nullptr, "BRG03", "Cabang tidak ada", 1, 10000.0));
 
     assert(tambahTransaksi(transaksi, cabang, "TR002", "CB01", "BRG01", "Alya", 2));
     assert(tambahTransaksi(transaksi, cabang, "TR001", "CB01", "BRG01", "Bima", 1));
-    assert(!tambahTransaksi(transaksi, cabang, "TR001", "CB01", "BRG01", "Citra", 1));
-    assert(!tambahTransaksi(transaksi, cabang, "TR003", "CB01", "BRG01", "Doni", 1));
+    assert(tambahTransaksi(transaksi, cabang, "TR003", "CB01", "BRG01", "Citra", 3));
+    assert(!tambahTransaksi(transaksi, cabang, "TR001", "CB01", "BRG01", "Duplikat", 1));
+    assert(!tambahTransaksi(transaksi, cabang, "TR004", "CB01", "BRG01", "Durasi nol", 0));
+    assert(!tambahTransaksi(transaksi, cabang, "TR005", "CB01", "BRG01", "Stok habis", 1));
 
     Perlengkapan* barang = findPerlengkapan(findCabang(cabang, "CB01"), "BRG01");
     assert(barang != nullptr && barang->stok == 0 && !barang->tersedia);
     assert(cariKodeTransaksi(transaksi.root, "TR001"));
     assert(!cariKodeTransaksi(transaksi.root, "TR999"));
-    assert(jumlahTransaksi(transaksi.root) == 2);
+    assert(jumlahTransaksi(transaksi.root) == 3);
     assert(tinggiTree(transaksi.root) == 2);
-    assert(totalPendapatan(transaksi.root) == 150000.0);
+    assert(totalPendapatan(transaksi.root) == 300000.0);
 
+    // TR002 adalah root dengan dua anak; penghapusan menguji successor inorder.
     assert(hapusTransaksi(transaksi, "TR002"));
     assert(!hapusTransaksi(transaksi, "TR002"));
-    assert(jumlahTransaksi(transaksi.root) == 1);
+    assert(jumlahTransaksi(transaksi.root) == 2);
+    assert(cariKodeTransaksi(transaksi.root, "TR001"));
+    assert(cariKodeTransaksi(transaksi.root, "TR003"));
 
     assert(pindahPerlengkapan(cabang, "BRG01", "CB01", "CB02"));
     assert(findPerlengkapan(findCabang(cabang, "CB01"), "BRG01") == nullptr);
     assert(findPerlengkapan(findCabang(cabang, "CB02"), "BRG01") != nullptr);
     assert(!hapusCabang(cabang, "CB02"));
+    assert(hapusPerlengkapan(findCabang(cabang, "CB02"), "BRG01"));
+    assert(hapusCabang(cabang, "CB02"));
 
     hapusSemuaTransaksi(transaksi.root);
     hapusSemuaData(cabang);
