@@ -1,9 +1,6 @@
 #include "transaksi.h"
 
 #include <iostream>
-#include <algorithm>
-#include <cmath>
-#include <limits>
 
 namespace {
 NodeTransaksi* buatNode(const Transaksi& data) {
@@ -140,9 +137,10 @@ bool tambahTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::string&
     Perlengkapan* barang = findPerlengkapan(lokasi, kodeBarang);
     bool valid = !kodeTransaksi.empty() && !namaPenyewa.empty() && lamaHari > 0
                  && !cariKodeTransaksi(tree.root, kodeTransaksi)
-                 && barang != nullptr && barang->stok > 0 && std::isfinite(barang->tarifPerHari)
-                 && barang->tarifPerHari >= 0.0
-                 && static_cast<double>(lamaHari) <= std::numeric_limits<double>::max() / std::max(1.0, barang->tarifPerHari);
+                 && barang != nullptr && barang->stok > 0
+                 && barang->tarifPerHari >= 0.0 && barang->tarifPerHari <= 1.7976931348623157e308
+                 && (barang->tarifPerHari == 0.0
+                     || static_cast<double>(lamaHari) <= 1.7976931348623157e308 / barang->tarifPerHari);
     if (valid) {
         Transaksi data{kodeTransaksi, kodeBarang, kodeCabang, namaPenyewa, lamaHari,
                        barang->tarifPerHari * lamaHari, false};
@@ -161,7 +159,7 @@ bool kembalikanTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::str
     if (node != nullptr && !node->info.sudahDikembalikan) {
         Cabang* lokasi = findCabang(cabang, node->info.kodeCabang);
         Perlengkapan* barang = findPerlengkapan(lokasi, node->info.kodeBarang);
-        if (barang != nullptr && barang->stok < std::numeric_limits<int>::max()) {
+        if (barang != nullptr && barang->stok < 2147483647) {
             barang->stok += 1;
             barang->tersedia = true;
             node->info.sudahDikembalikan = true;
@@ -235,7 +233,7 @@ int tinggiTree(NodeTransaksi* root) {
     // F.S. Mengembalikan tinggi tree dengan tinggi tree kosong = 0.
     int tinggi = 0;
     if (root != nullptr) {
-        tinggi = 1 + std::max(tinggiTree(root->left), tinggiTree(root->right));
+        tinggi = 1 + (tinggiTree(root->left) > tinggiTree(root->right) ? tinggiTree(root->left) : tinggiTree(root->right));
     }
     return tinggi;
 }
