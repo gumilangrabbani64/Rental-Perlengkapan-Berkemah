@@ -2,6 +2,8 @@
 
 #include <iostream>
 #include <algorithm>
+#include <cmath>
+#include <limits>
 
 namespace {
 NodeTransaksi* buatNode(const Transaksi& data) {
@@ -70,6 +72,18 @@ void createTree(TreeTransaksi& tree) {
     tree.root = nullptr;
 }
 
+bool adaReferensiPerlengkapan(NodeTransaksi* root, const std::string& kodeCabang, const std::string& kodeBarang) {
+    // I.S. Root BST dan identitas perlengkapan diberikan.
+    // F.S. Mengembalikan true jika ada transaksi yang masih merujuk cabang dan perlengkapan.
+    bool ditemukan = false;
+    if (root != nullptr) {
+        ditemukan = (root->info.kodeCabang == kodeCabang && root->info.kodeBarang == kodeBarang)
+                    || adaReferensiPerlengkapan(root->left, kodeCabang, kodeBarang)
+                    || adaReferensiPerlengkapan(root->right, kodeCabang, kodeBarang);
+    }
+    return ditemukan;
+}
+
 bool cariKodeTransaksi(NodeTransaksi* root, const std::string& kode) {
     // I.S. Root BST dan kode transaksi diberikan.
     // F.S. Mengembalikan true jika kode ditemukan.
@@ -96,7 +110,7 @@ bool tambahTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::string&
     Perlengkapan* barang = findPerlengkapan(lokasi, kodeBarang);
     bool valid = !kodeTransaksi.empty() && !namaPenyewa.empty() && lamaHari > 0
                  && !cariKodeTransaksi(tree.root, kodeTransaksi)
-                 && barang != nullptr && barang->stok > 0;
+                 && barang != nullptr && barang->stok > 0 && std::isfinite(barang->tarifPerHari)\n                 && barang->tarifPerHari >= 0.0\n                 && static_cast<double>(lamaHari) <= std::numeric_limits<double>::max() / std::max(1.0, barang->tarifPerHari);
     if (valid) {
         Transaksi data{kodeTransaksi, kodeBarang, kodeCabang, namaPenyewa, lamaHari,
                        barang->tarifPerHari * lamaHari};
