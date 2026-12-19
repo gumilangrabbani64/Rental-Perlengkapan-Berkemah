@@ -1,15 +1,16 @@
 #include "transaksi.h"
 
 #include <iostream>
-#include <algorithm>
-#include <cmath>
-#include <limits>
 
 namespace {
+// I.S. Data transaksi valid dan siap disimpan.
+// F.S. Menghasilkan node baru tanpa anak.
 NodeTransaksi* buatNode(const Transaksi& data) {
     return new NodeTransaksi{data, nullptr, nullptr};
 }
 
+// I.S. Root menunjuk BST valid dan kode data belum ada.
+// F.S. Data disisipkan sesuai aturan BST; root terbaru dikembalikan.
 NodeTransaksi* sisipkan(NodeTransaksi* root, const Transaksi& data) {
     if (root == nullptr) {
         return buatNode(data);
@@ -22,6 +23,8 @@ NodeTransaksi* sisipkan(NodeTransaksi* root, const Transaksi& data) {
     return root;
 }
 
+// I.S. Root BST dan kode transaksi diberikan.
+// F.S. Mengembalikan alamat node jika ditemukan, atau nullptr.
 NodeTransaksi* cariNode(NodeTransaksi* root, const std::string& kode) {
     NodeTransaksi* current = root;
     while (current != nullptr && current->info.kodeTransaksi != kode) {
@@ -30,6 +33,8 @@ NodeTransaksi* cariNode(NodeTransaksi* root, const std::string& kode) {
     return current;
 }
 
+// I.S. Root subtree BST tidak nullptr.
+// F.S. Mengembalikan node berkode terkecil pada subtree.
 NodeTransaksi* nodeMinimum(NodeTransaksi* root) {
     NodeTransaksi* current = root;
     while (current != nullptr && current->left != nullptr) {
@@ -38,6 +43,8 @@ NodeTransaksi* nodeMinimum(NodeTransaksi* root) {
     return current;
 }
 
+// I.S. Root subtree BST dan kode target diberikan.
+// F.S. Node target dihapus jika ada; root subtree terbaru dikembalikan.
 NodeTransaksi* hapusNode(NodeTransaksi* root, const std::string& kode, bool& berhasil) {
     if (root == nullptr) {
         return nullptr;
@@ -67,6 +74,8 @@ NodeTransaksi* hapusNode(NodeTransaksi* root, const std::string& kode, bool& ber
     return root;
 }
 
+// I.S. Data transaksi terdefinisi.
+// F.S. Informasi transaksi dicetak ke layar.
 void cetakTransaksi(const Transaksi& data) {
     std::cout << data.kodeTransaksi << " | " << data.kodeBarang << " | " << data.kodeCabang
               << " | " << data.namaPenyewa << " | " << data.lamaHari
@@ -140,9 +149,10 @@ bool tambahTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::string&
     Perlengkapan* barang = findPerlengkapan(lokasi, kodeBarang);
     bool valid = !kodeTransaksi.empty() && !namaPenyewa.empty() && lamaHari > 0
                  && !cariKodeTransaksi(tree.root, kodeTransaksi)
-                 && barang != nullptr && barang->stok > 0 && std::isfinite(barang->tarifPerHari)
-                 && barang->tarifPerHari >= 0.0
-                 && static_cast<double>(lamaHari) <= std::numeric_limits<double>::max() / std::max(1.0, barang->tarifPerHari);
+                 && barang != nullptr && barang->stok > 0
+                 && barang->tarifPerHari >= 0.0 && barang->tarifPerHari <= 1.7976931348623157e308
+                 && (barang->tarifPerHari == 0.0
+                     || static_cast<double>(lamaHari) <= 1.7976931348623157e308 / barang->tarifPerHari);
     if (valid) {
         Transaksi data{kodeTransaksi, kodeBarang, kodeCabang, namaPenyewa, lamaHari,
                        barang->tarifPerHari * lamaHari, false};
@@ -161,7 +171,7 @@ bool kembalikanTransaksi(TreeTransaksi& tree, ListCabang& cabang, const std::str
     if (node != nullptr && !node->info.sudahDikembalikan) {
         Cabang* lokasi = findCabang(cabang, node->info.kodeCabang);
         Perlengkapan* barang = findPerlengkapan(lokasi, node->info.kodeBarang);
-        if (barang != nullptr && barang->stok < std::numeric_limits<int>::max()) {
+        if (barang != nullptr && barang->stok < 2147483647) {
             barang->stok += 1;
             barang->tersedia = true;
             node->info.sudahDikembalikan = true;
@@ -235,7 +245,9 @@ int tinggiTree(NodeTransaksi* root) {
     // F.S. Mengembalikan tinggi tree dengan tinggi tree kosong = 0.
     int tinggi = 0;
     if (root != nullptr) {
-        tinggi = 1 + std::max(tinggiTree(root->left), tinggiTree(root->right));
+        int tinggiKiri = tinggiTree(root->left);
+        int tinggiKanan = tinggiTree(root->right);
+        tinggi = 1 + (tinggiKiri > tinggiKanan ? tinggiKiri : tinggiKanan);
     }
     return tinggi;
 }

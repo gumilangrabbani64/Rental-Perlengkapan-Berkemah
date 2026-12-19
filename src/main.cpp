@@ -2,10 +2,11 @@
 #include "transaksi.h"
 
 #include <iostream>
-#include <limits>
 #include <string>
 
 namespace {
+// I.S. Prompt dan variabel tujuan tersedia.
+// F.S. Nilai dibaca atau input invalid dibersihkan dan operasi dibatalkan.
 template <typename T>
 bool bacaAngka(const std::string& prompt, T& nilai) {
     std::cout << prompt;
@@ -16,11 +17,13 @@ bool bacaAngka(const std::string& prompt, T& nilai) {
         return false;
     }
     std::cin.clear();
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cin.ignore(1000000, '\n');
     std::cout << "Input angka tidak valid. Operasi dibatalkan.\n";
     return false;
 }
 
+// I.S. Prompt dan variabel tujuan tersedia.
+// F.S. Satu token dibaca ke variabel tujuan.
 bool bacaToken(const std::string& prompt, std::string& nilai) {
     std::cout << prompt;
     if (std::cin >> nilai) {
@@ -29,12 +32,16 @@ bool bacaToken(const std::string& prompt, std::string& nilai) {
     return false;
 }
 
+// I.S. Prompt dan variabel tujuan tersedia.
+// F.S. Satu baris teks dibaca ke variabel tujuan.
 bool bacaBaris(const std::string& prompt, std::string& nilai) {
     std::cout << prompt;
     std::getline(std::cin >> std::ws, nilai);
     return static_cast<bool>(std::cin);
 }
 
+// I.S. List cabang dan BST transaksi telah diinisialisasi.
+// F.S. Menu cabang/perlengkapan dijalankan sampai pengguna memilih kembali.
 void menuCabang(ListCabang& list, TreeTransaksi& tree) {
     int pilihan = -1;
     while (pilihan != 0) {
@@ -94,6 +101,8 @@ void menuCabang(ListCabang& list, TreeTransaksi& tree) {
     }
 }
 
+// I.S. BST transaksi dan list cabang telah diinisialisasi.
+// F.S. Menu transaksi dijalankan sampai pengguna memilih kembali.
 void menuTransaksi(TreeTransaksi& tree, ListCabang& list) {
     int pilihan = -1;
     while (pilihan != 0) {
@@ -162,6 +171,8 @@ void menuTransaksi(TreeTransaksi& tree, ListCabang& list) {
 
 } // namespace
 
+// I.S. Program dijalankan.
+// F.S. Seluruh struktur data dibebaskan sebelum program berakhir.
 int main() {
     ListCabang cabang;
     TreeTransaksi transaksi;

@@ -3,9 +3,12 @@
 
 #include <cassert>
 #include <iostream>
-#include <limits>
 
 int main() {
+    // Nilai non-finite dibentuk saat runtime tanpa library matematika tambahan.
+    volatile double nol = 0.0;
+    const double takHingga = 1.0 / nol;
+    const double bukanAngka = nol / nol;
     ListCabang cabang;
     TreeTransaksi transaksi;
     createListCabang(cabang);
@@ -24,8 +27,8 @@ int main() {
     assert(!tambahPerlengkapan(findCabang(cabang, "CB01"), "BRG01", "Tenda lain", 1, 10000.0));
     assert(!tambahPerlengkapan(findCabang(cabang, "CB01"), "BRG02", "Stok negatif", -1, 10000.0));
     assert(!tambahPerlengkapan(nullptr, "BRG03", "Cabang tidak ada", 1, 10000.0));
-    assert(!tambahPerlengkapan(findCabang(cabang, "CB02"), "BRG04", "Tarif tak hingga", 1, std::numeric_limits<double>::infinity()));
-    assert(!tambahPerlengkapan(findCabang(cabang, "CB02"), "BRG05", "Tarif NaN", 1, std::numeric_limits<double>::quiet_NaN()));
+    assert(!tambahPerlengkapan(findCabang(cabang, "CB02"), "BRG04", "Tarif tak hingga", 1, takHingga));
+    assert(!tambahPerlengkapan(findCabang(cabang, "CB02"), "BRG05", "Tarif NaN", 1, bukanAngka));
     assert(!tambahPerlengkapan(findCabang(cabang, "CB02"), "BRG06", "Tarif negatif", 1, -1.0));
 
     assert(tambahTransaksi(transaksi, cabang, "TR002", "CB01", "BRG01", "Alya", 2));
